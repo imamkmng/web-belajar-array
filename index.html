@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pembelajaran Array C++ - Satu & Dua Dimensi</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100%;
+        }
+        
+        html {
+            height: 100%;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin: 0 0 15px 0;
+            font-size: 2.5em;
+        }
+
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 1.2em;
+            margin: 0;
+        }
+
+        .author-note {
+            margin-top: 12px;
+            color: #34495e;
+            font-weight: 600;
+        }
+
+        .learning-objectives {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .learning-objectives h2 {
+            color: #2c3e50;
+            margin-top: 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .objectives-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .objectives-list li {
+            background: #f8f9fa;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+            transition: transform 0.2s ease;
+        }
+
+        .objectives-list li:hover {
+            transform: translateX(5px);
+        }
+
+        .nav-tabs {
+            display: flex;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-button {
+            flex: 1;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1.1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: #7f8c8d;
+        }
+
+        .tab-button.active {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(52, 152, 219, 0.4);
+        }
+
+        .tab-content {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+            animation: fadeIn 0.5s ease;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        footer {
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 12px;
+            margin-top: 40px;
+            padding: 20px;
+            text-align: center;
+            color: #2c3e50;
+            font-weight: 600;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+        }
+
+        .concept-card {
+            background: #f8f9fa;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .concept-card p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .tab-content p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .tab-content h3 {
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        .lkpd-question p {
+            margin-bottom: 12px;
+            line-height: 1.5;
+        }
+
+        .code-example {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 15px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            position: relative;
+        }
+
+        .code-example::before {
+            content: "C++";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            background: #e74c3c;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+
+        .interactive-demo {
+            background: linear-gradient(135deg, #74b9ff, #0984e3);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .array-visual {
+            display: flex;
+            gap: 5px;
+            margin: 15px 0;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .array-cell {
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: #2c3e50;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border-radius: 8px;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease;
+        }
+
+        .array-cell:hover {
+            transform: scale(1.1);
+        }
+
+        .array-index {
+            font-size: 0.8em;
+            color: #7f8c8d;
+        }
+
+        .array-value {
+            font-size: 1.2em;
+            color: #2c3e50;
+        }
+
+        .matrix-visual {
+            display: grid;
+            gap: 5px;
+            margin: 15px 0;
+            justify-content: center;
+        }
+
+        .matrix-3x3 {
+            grid-template-columns: repeat(3, 60px);
+        }
+
+        .input-group {
+            margin: 15px 0;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1em;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin: 5px;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4);
+        }
+
+        .lkpd-section {
+            background: linear-gradient(135deg, #fd79a8, #e84393);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+
+        .lkpd-question {
+            margin: 20px 0;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+        }
+
+        .lkpd-question h4 {
+            margin-top: 0;
+            color: #f1c40f;
+            font-size: 1.2em;
+        }
+
+        .lkpd-answer {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #2c3e50;
+            font-size: 1em;
+            font-family: inherit;
+            resize: vertical;
+            margin-top: 10px;
+            transition: border-color 0.3s ease;
+        }
+
+        .lkpd-answer:focus {
+            outline: none;
+            border-color: #f1c40f;
+            box-shadow: 0 0 10px rgba(241, 196, 15, 0.3);
+        }
+
+        .checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .checklist label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 5px;
+            transition: background 0.3s ease;
+        }
+
+        .checklist label:hover {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        .highlight {
+            background: #f1c40f;
+            padding: 2px 6px;
+            border-radius: 4px;
+            color: #2c3e50;
+            font-weight: bold;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 10px;
+            }
+            
+            h1 {
+                font-size: 2em;
+            }
+            
+            .nav-tabs {
+                flex-direction: column;
+            }
+            
+            .array-cell {
+                width: 50px;
+                height: 50px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🚀 Pembelajaran Array C++</h1>
+            <p class="subtitle">Menguasai Array Satu Dimensi & Dua Dimensi</p>
+            <p class="author-note">Dibuat oleh Imam Rohman, S.Kom. untuk pendidikan</p>
+        </header>
+
+        <div class="learning-objectives">
+            <h2>🎯 Tujuan Pembelajaran</h2>
+            <ol class="objectives-list">
+                <li>Mampu menjelaskan cara array menyimpan nilai (indeks dan elemen)</li>
+                <li>Mampu menjelaskan cara memberikan dan mengakses nilai array</li>
+                <li>Mampu menjelaskan konsep array multidimensi</li>
+                <li>Mampu menggunakan array satu dimensi untuk menyimpan dan memanipulasi data</li>
+            </ol>
+        </div>
+
+        <div class="learning-objectives">
+            <h2>🤔 Mengapa Harus Belajar Array?</h2>
+            <div class="concept-card" style="border-left: 5px solid #3498db; background: #e8f4fd;">
+                <h3>🌟 Array dalam Kehidupan Sehari-hari</h3>
+                <p>Tanpa sadar, kamu sudah menggunakan konsep array setiap hari! Berikut contohnya:</p>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 15px; margin: 20px 0;">
+                    <div style="background: #fff; padding: 15px; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                        <h4>📱 Daftar Kontak HP</h4>
+                        <p>Kontak[0] = "Mama", Kontak[1] = "Papa", Kontak[2] = "Sahabat"... Setiap kontak punya posisi tertentu!</p>
+                    </div>
+                    
+                    <div style="background: #fff; padding: 15px; border-radius: 8px; border-left: 4px solid #f39c12;">
+                        <h4>🎵 Playlist Musik</h4>
+                        <p>Lagu[0] = "Lagu Favorit", Lagu[1] = "Lagu Kedua"... Kamu bisa langsung skip ke lagu nomor 5!</p>
+                    </div>
+                    
+                    <div style="background: #fff; padding: 15px; border-radius: 8px; border-left: 4px solid #27ae60;">
+                        <h4>📚 Jadwal Pelajaran</h4>
+                        <p>Senin[0] = "Matematika", Senin[1] = "Bahasa"... Jadwal tersusun rapi per hari dan jam!</p>
+                    </div>
+                    
+                    <div style="background: #fff; padding: 15px; border-radius: 8px; border-left: 4px solid #9b59b6;">
+                        <h4>🎮 Inventory Game</h4>
+                        <p>Slot[0] = "Pedang", Slot[1] = "Potion"... Setiap item punya slot khusus di tas!</p>
+                    </div>
+                    
+                    <div style="background: #fff; padding: 15px; border-radius: 8px; border-left: 4px solid #e67e22;">
+                        <h4>🏫 Absen Kelas</h4>
+                        <p>Siswa[1] = "Hadir", Siswa[2] = "Sakit"... Guru mencatat kehadiran berdasarkan nomor urut!</p>
+                    </div>
+                    
+                    <div style="background: #fff; padding: 15px; border-radius: 8px; border-left: 4px solid #34495e;">
+                        <h4>🛒 Keranjang Belanja Online</h4>
+                        <p>Item[0] = "Baju", Item[1] = "Sepatu"... Barang tersimpan rapi dalam keranjang digital!</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="concept-card" style="border-left: 5px solid #e74c3c; background: #fdf2f2;">
+                <h3>💡 Mengapa Array Penting untuk Programmer?</h3>
+                <ul style="line-height: 1.8;">
+                    <li><strong>🚀 Efisiensi:</strong> Menyimpan banyak data sejenis tanpa bikin variabel satu-satu</li>
+                    <li><strong>⚡ Kecepatan:</strong> Akses data super cepat dengan indeks (seperti buka halaman buku langsung)</li>
+                    <li><strong>🎯 Organisasi:</strong> Data tersusun rapi dan mudah dikelola</li>
+                    <li><strong>🔄 Otomatisasi:</strong> Bisa proses ribuan data dengan loop sederhana</li>
+                    <li><strong>🌐 Aplikasi Real:</strong> Dasar untuk membuat aplikasi, game, dan website keren!</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="nav-tabs">
+            <button class="tab-button active" onclick="showTab('array1d')">Array 1 Dimensi</button>
+            <button class="tab-button" onclick="showTab('array2d')">Array 2 Dimensi</button>
+            <button class="tab-button" onclick="showTab('pretest')">📝 Pre-Test</button>
+            <button class="tab-button" onclick="showTab('lkpd')">LKPD</button>
+        </div>
+
+        <div id="array1d" class="tab-content active">
+            <h2>📊 Array Satu Dimensi</h2>
+            
+            <div class="concept-card">
+                <h3>Apa itu Array?</h3>
+                <p>Array adalah struktur data yang dapat menyimpan beberapa nilai dengan <span class="highlight">tipe data yang sama</span> dalam satu variabel. Setiap elemen array memiliki <span class="highlight">indeks</span> yang dimulai dari 0.</p>
+            </div>
+
+            <h3>💡 Deklarasi Array</h3>
+            <div class="code-example">
+<pre><code class="language-cpp">// Sintaks: tipe_data nama_array[ukuran];
+
+int angka[5];                               // Array integer dengan 5 elemen
+float nilai[10];                            // Array float dengan 10 elemen
+char huruf[26];                             // Array karakter dengan 26 elemen
+
+// Inisialisasi langsung
+int data[5] = {10, 20, 30, 40, 50};         // Array dengan nilai awal
+</code></pre>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>🎮 Visualisasi Array</h3>
+                <p>Array: <code>int data[5] = {10, 20, 30, 40, 50};</code></p>
+                <div class="array-visual" id="array1d-visual">
+                    <div class="array-cell">
+                        <div class="array-index">0</div>
+                        <div class="array-value">10</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">1</div>
+                        <div class="array-value">20</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">2</div>
+                        <div class="array-value">30</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">3</div>
+                        <div class="array-value">40</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">4</div>
+                        <div class="array-value">50</div>
+                    </div>
+                </div>
+                <p><strong>Cara Akses:</strong> <code>data[0]</code> = 10, <code>data[1]</code> = 20, dst.</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>🔍 Poin Penting</h3>
+                <ul>
+                    <li><strong>Indeks dimulai dari 0:</strong> Elemen pertama adalah array[0]</li>
+                    <li><strong>Ukuran tetap:</strong> Ukuran array tidak bisa diubah setelah deklarasi</li>
+                    <li><strong>Tipe data sama:</strong> Semua elemen harus bertipe data yang sama</li>
+                    <li><strong>Akses langsung:</strong> Bisa mengakses elemen mana saja dengan O(1)</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="array2d" class="tab-content">
+            <h2>📋 Array Dua Dimensi</h2>
+            
+            <div class="concept-card">
+                <h3>Apa itu Array 2D?</h3>
+                <p>Array dua dimensi adalah array yang memiliki <span class="highlight">baris dan kolom</span>, seperti tabel atau matriks. Setiap elemen diakses menggunakan dua indeks: [baris][kolom].</p>
+            </div>
+
+            <h3>💡 Deklarasi Array 2D</h3>
+            <div class="code-example">
+<pre><code class="language-cpp">// Sintaks: tipe_data nama_array[baris][kolom];
+
+int matriks[3][3];              // Matriks 3x3
+float tabel[4][5];              // Tabel 4 baris, 5 kolom
+
+// Inisialisasi langsung
+int data[3][3] = {
+    {1, 2, 3},
+    {4, 5, 6},
+    {7, 8, 9}
+};
+</code></pre>
+            </div>
+
+            <div class="interactive-demo">
+                <h3>🎮 Visualisasi Array 2D</h3>
+                <p>Matriks: <code>int data[3][3] = {{1,2,3}, {4,5,6}, {7,8,9}};</code></p>
+                <div class="matrix-visual matrix-3x3" id="matrix-visual">
+                    <div class="array-cell">
+                        <div class="array-index">[0][0]</div>
+                        <div class="array-value">1</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[0][1]</div>
+                        <div class="array-value">2</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[0][2]</div>
+                        <div class="array-value">3</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[1][0]</div>
+                        <div class="array-value">4</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[1][1]</div>
+                        <div class="array-value">5</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[1][2]</div>
+                        <div class="array-value">6</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[2][0]</div>
+                        <div class="array-value">7</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[2][1]</div>
+                        <div class="array-value">8</div>
+                    </div>
+                    <div class="array-cell">
+                        <div class="array-index">[2][2]</div>
+                        <div class="array-value">9</div>
+                    </div>
+                </div>
+                <p><strong>Cara Akses:</strong> <code>data[1][2]</code> = 6 (baris 1, kolom 2)</p>
+            </div>
+
+            <div class="concept-card">
+                <h3>Perbedaan Array 1 Dimensi dan 2 Dimensi</h3>
+                <ul>
+                    <li><strong>Struktur data:</strong> Array 1D menyimpan data dalam satu deret linear, sedangkan array 2D membentuk baris dan kolom.</li>
+                    <li><strong>Indeks akses:</strong> Array 1D menggunakan satu indeks (contoh `data[3]`), sementara array 2D membutuhkan dua indeks (contoh `matriks[1][2]`).</li>
+                    <li><strong>Contoh penggunaan:</strong> Array 1D untuk daftar nilai atau stok barang, array 2D untuk tabel data, jadwal, atau papan permainan.</li>
+                </ul>
+            </div>
+
+            <div class="concept-card">
+                <h3>🎯 Kegunaan Array 2D</h3>
+                <ul>
+                    <li><strong>Matriks matematika:</strong> Operasi aljabar linear</li>
+                    <li><strong>Tabel data:</strong> Menyimpan data dalam bentuk baris-kolom</li>
+                    <li><strong>Game board:</strong> Papan catur, tic-tac-toe</li>
+                    <li><strong>Image processing:</strong> Pixel gambar</li>
+                </ul>
+            </div>
+        </div>
+
+        <div id="pretest" class="tab-content">
+            <h2>📝 Pre-Test Array C++</h2>
+
+            <div class="concept-card" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                <h3 style="color: white;">🎯 Ujian Pre-Test</h3>
+                <p style="margin-bottom: 15px;">Pre-test ini bertujuan untuk mengukur pemahaman awal Anda tentang materi Array dan Array Dua Dimensi dalam C++. Hasil pre-test akan digunakan untuk:</p>
+                <ul style="line-height: 1.8; margin-left: 20px;">
+                    <li>📊 Mengetahui tingkat pemahaman dasar Anda</li>
+                    <li>👥 Membentuk kelompok belajar heterogen yang seimbang</li>
+                    <li>📈 Mengukur peningkatan pemahaman setelah pembelajaran</li>
+                </ul>
+            </div>
+
+            <div class="concept-card">
+                <h3>📋 Informasi Pre-Test</h3>
+                <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                    <p><strong>Jumlah Soal:</strong> 5 soal pilihan ganda</p>
+                    <p><strong>Materi:</strong> Array Satu Dimensi & Array Dua Dimensi</p>
+                    <p><strong>Waktu:</strong> 3 menit</p>
+                    <p><strong>Nilai:</strong> Setiap soal bernilai 20 poin (Total: 100)</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <button class="btn" onclick="window.location.href='pretest.html'"
+                    style="background: linear-gradient(135deg, #e74c3c, #c0392b); font-size: 1.2em; padding: 20px 50px;">
+                    🚀 Mulai Pre-Test
+                </button>
+            </div>
+
+            <div class="concept-card" style="background: #e8f4fd; border-left: 5px solid #3498db; margin-top: 30px;">
+                <h3 style="color: #2c3e50;">💡 Tips Mengerjakan Pre-Test</h3>
+                <ol style="line-height: 1.8; color: #2c3e50;">
+                    <li>Baca setiap soal dengan teliti</li>
+                    <li>Perhatikan kode contoh yang diberikan</li>
+                    <li>Ingat bahwa indeks array dimulai dari 0</li>
+                    <li>Untuk array 2D, perhatikan format [baris][kolom]</li>
+                    <li>Kerjakan dengan tenang dan fokus</li>
+                </ol>
+            </div>
+        </div>
+
+        <div id="lkpd" class="tab-content">
+            <h2>📝 Lembar Kerja Peserta Didik (LKPD)</h2>
+
+            <div class="concept-card">
+                <h3>📋 Petunjuk Pengerjaan</h3>
+                <p>Kerjakan soal-soal berikut dengan teliti. Tuliskan jawaban Anda pada kolom yang tersedia. Gunakan materi yang telah dipelajari sebagai referensi.</p>
+            </div>
+
+            <div class="concept-card" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white;">
+                <h3>👤 Data Peserta Didik</h3>
+                <div class="input-group">
+                    <label for="studentName">Nama Lengkap:</label>
+                    <input type="text" id="studentName" placeholder="Masukkan nama lengkap Anda" required>
+                </div>
+                <div class="input-group">
+                    <label for="studentClass">Kelas:</label>
+                    <input type="text" id="studentClass" placeholder="Contoh: XI 1" required>
+                </div>
+            </div>
+
+            <div class="lkpd-section">
+                <h3>🔍 Bagian A: Pemahaman Konsep</h3>
+                
+                <div class="lkpd-question">
+                    <h4>Soal 1:</h4>
+                    <p>Jelaskan pengertian array dan sebutkan 3 karakteristik utama array!</p>
+                    <textarea class="lkpd-answer" placeholder="Tuliskan jawaban Anda di sini..." rows="4"></textarea>
+                </div>
+
+                <div class="lkpd-question">
+                    <h4>Soal 2:</h4>
+                    <p>Mengapa indeks array dimulai dari 0? Jelaskan alasannya!</p>
+                    <textarea class="lkpd-answer" placeholder="Tuliskan jawaban Anda di sini..." rows="3"></textarea>
+                </div>
+
+                <div class="lkpd-question">
+                    <h4>Soal 3:</h4>
+                    <p>Apa perbedaan antara array 1 dimensi dan array 2 dimensi? Berikan contoh penggunaannya!</p>
+                    <textarea class="lkpd-answer" placeholder="Tuliskan jawaban Anda di sini..." rows="4"></textarea>
+                </div>
+            </div>
+
+            <div class="lkpd-section">
+                <h3>💻 Bagian B: Analisis Kode</h3>
+                
+                <div class="lkpd-question">
+                    <h4>Soal 4:</h4>
+                    <p>Perhatikan kode berikut:</p>
+                    <div class="code-example">
+int nilai[6] = {85, 90, 78, 92, 88, 95};
+cout << nilai[2] << endl;
+cout << nilai[5] << endl;
+                    </div>
+                    <p>Apa output yang akan dihasilkan? Jelaskan!</p>
+                    <textarea class="lkpd-answer" placeholder="Tuliskan jawaban Anda di sini..." rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="lkpd-section">
+                <h3>🎯 Bagian C: Penerapan Array 2D</h3>
+                
+                <div class="lkpd-question">
+                    <h4>Soal 5:</h4>
+                    <p>Diberikan matriks berikut:</p>
+                    <div class="interactive-demo">
+                        <div class="matrix-visual matrix-3x3">
+                            <div class="array-cell">
+                                <div class="array-index">[0][0]</div>
+                                <div class="array-value">5</div>
+                            </div>
+                            <div class="array-cell">
+                                <div class="array-index">[0][1]</div>
+                                <div class="array-value">10</div>
+                            </div>
+                            <div class="array-cell">
+                                <div class="array-index">[0][2]</div>
+                                <div class="array-value">15</div>
+                            </div>
+                            <div class="array-cell">
+                                <div class="array-index">[1][0]</div>
+                                <div class="array-value">20</div>
+                            </div>
+                            <div class="array-cell">
+                                <div class="array-index">[1][1]</div>
+                                <div class="array-value">25</div>
+                            </div>
+                            <div class="array-cell">
+                                <div class="array-index">[1][2]</div>
+                                <div class="array-value">30</div>
+                            </div>
+                            <div class="array-cell">
+                                <div class="array-index">[2][0]</div>
+                                <div class="array-value">35</div>
+                            </div>
+                            <div class="array-cell">
+                                <div class="array-index">[2][1]</div>
+                                <div class="array-value">40</div>
+                            </div>
+                            <div class="array-cell">
+                                <div class="array-index">[2][2]</div>
+                                <div class="array-value">45</div>
+                            </div>
+                        </div>
+                    </div>
+                    <p>Tuliskan nilai dari: matriks[1][0], matriks[0][2], dan matriks[2][1]</p>
+                    <textarea class="lkpd-answer" placeholder="Tuliskan jawaban Anda di sini..." rows="3"></textarea>
+                </div>
+            </div>
+
+            <div class="concept-card" style="background: linear-gradient(135deg, #00b894, #00a085); color: white;">
+                <h3>✅ Checklist Penyelesaian</h3>
+                <div class="checklist">
+                    <label><input type="checkbox" onchange="updateProgress()"> Bagian A: Pemahaman Konsep (Soal 1-3)</label>
+                    <label><input type="checkbox" onchange="updateProgress()"> Bagian B: Analisis Kode (Soal 4)</label>
+                    <label><input type="checkbox" onchange="updateProgress()"> Bagian C: Penerapan Array 2D (Soal 5)</label>
+                </div>
+                <div id="progressBar" style="margin-top: 15px;">
+                    <div style="background: rgba(255,255,255,0.3); height: 20px; border-radius: 10px;">
+                        <div id="progress" style="background: #f1c40f; height: 100%; width: 0%; border-radius: 10px; transition: width 0.3s ease;"></div>
+                    </div>
+                    <p id="progressText" style="margin-top: 10px; font-weight: bold;">Progress: 0% selesai</p>
+                </div>
+                <div style="margin-top: 20px; text-align: center;">
+                    <button class="btn" onclick="submitLKPD()" style="background: linear-gradient(135deg, #f39c12, #e67e22); font-size: 1.1em; padding: 15px 40px;">
+                        💾 Simpan Jawaban
+                    </button>
+                    <p id="submitStatus" style="margin-top: 15px; font-weight: bold;"></p>
+                </div>
+            </div>
+        </div>
+
+        <footer>Dibuat oleh Imam Rohman, S.Kom. untuk pendidikan</footer>
+    </div>
+
+    <script>
+        // ===== SUPABASE CONFIGURATION =====
+        // PENTING: Ganti dengan kredensial Supabase Anda sendiri
+        const SUPABASE_URL = 'https://fnapxksinrldepipydad.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZuYXB4a3NpbnJsZGVwaXB5ZGFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA4MzAyNzcsImV4cCI6MjA3NjQwNjI3N30.qDys3PE9m2uL0WY1p8vx3E5PooRYOmd1zojeGZRgvJs';
+
+        // Inisialisasi Supabase client
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // ===== SUBMIT LKPD TO SUPABASE =====
+        async function submitLKPD() {
+            const statusElement = document.getElementById('submitStatus');
+
+            // Ambil data nama dan kelas
+            const studentName = document.getElementById('studentName').value.trim();
+            const studentClass = document.getElementById('studentClass').value.trim();
+
+            // Validasi input nama dan kelas
+            if (!studentName || !studentClass) {
+                statusElement.style.color = '#e74c3c';
+                statusElement.innerHTML = '❌ Mohon isi nama lengkap dan kelas terlebih dahulu!';
+
+                // Scroll ke atas untuk melihat input nama
+                document.getElementById('studentName').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                document.getElementById('studentName').focus();
+                return;
+            }
+
+            // Ambil semua jawaban
+            const textareas = document.querySelectorAll('.lkpd-answer');
+            const answers = [];
+
+            textareas.forEach((textarea, index) => {
+                answers.push({
+                    question_number: index + 1,
+                    answer: textarea.value.trim()
+                });
+            });
+
+            // Validasi apakah ada jawaban yang diisi
+            const hasAnswers = answers.some(item => item.answer !== '');
+            if (!hasAnswers) {
+                statusElement.style.color = '#e74c3c';
+                statusElement.innerHTML = '❌ Mohon jawab minimal satu pertanyaan!';
+                return;
+            }
+
+            // Tampilkan loading
+            statusElement.style.color = '#f39c12';
+            statusElement.innerHTML = '⏳ Menyimpan data ke database...';
+
+            try {
+                // Siapkan data untuk disimpan
+                const lkpdData = {
+                    student_name: studentName,
+                    student_class: studentClass,
+                    answers: answers,
+                    submitted_at: new Date().toISOString(),
+                    progress: calculateProgress()
+                };
+
+                // Insert ke Supabase
+                const { data, error } = await supabase
+                    .from('lkpd_submissions') // Nama tabel di Supabase
+                    .insert([lkpdData]);
+
+                if (error) {
+                    throw error;
+                }
+
+                // Berhasil
+                statusElement.style.color = '#00b894';
+                statusElement.innerHTML = '✅ Jawaban berhasil disimpan! Terima kasih, ' + studentName + '!';
+
+                // Simpan flag bahwa sudah submit (opsional)
+                localStorage.setItem('lkpd_submitted', 'true');
+                localStorage.setItem('lkpd_submitted_at', new Date().toISOString());
+
+            } catch (error) {
+                console.error('Error menyimpan data:', error);
+                statusElement.style.color = '#e74c3c';
+                statusElement.innerHTML = '❌ Gagal menyimpan data: ' + error.message + '<br>Pastikan koneksi Supabase sudah dikonfigurasi dengan benar.';
+            }
+        }
+
+        // Fungsi untuk menghitung progress
+        function calculateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+            const checkedBoxes = document.querySelectorAll('.checklist input[type="checkbox"]:checked');
+            return Math.round((checkedBoxes.length / checkboxes.length) * 100);
+        }
+
+        // ===== TAB NAVIGATION =====
+        function showTab(tabName) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+            
+            // Remove active class from all buttons
+            const buttons = document.querySelectorAll('.tab-button');
+            buttons.forEach(button => button.classList.remove('active'));
+            
+            // Show selected tab and activate button
+            document.getElementById(tabName).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+            const checkedBoxes = document.querySelectorAll('.checklist input[type="checkbox"]:checked');
+            const progress = (checkedBoxes.length / checkboxes.length) * 100;
+            
+            document.getElementById('progress').style.width = progress + '%';
+            document.getElementById('progressText').textContent = `Progress: ${Math.round(progress)}% selesai`;
+            
+            if (progress === 100) {
+                document.getElementById('progressText').innerHTML = '🎉 <strong>Selamat! Anda telah menyelesaikan semua bagian LKPD!</strong>';
+            }
+        }
+
+        // Auto-save functionality for textarea
+        function autoSave() {
+            const textareas = document.querySelectorAll('.lkpd-answer');
+            textareas.forEach((textarea, index) => {
+                // Load saved content
+                const savedContent = localStorage.getItem(`lkpd_answer_${index}`);
+                if (savedContent) {
+                    textarea.value = savedContent;
+                }
+                
+                // Save on input
+                textarea.addEventListener('input', function() {
+                    localStorage.setItem(`lkpd_answer_${index}`, this.value);
+                });
+            });
+        }
+
+        // Initialize with some interactive elements
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add hover effects to array cells
+            const cells = document.querySelectorAll('.array-cell');
+            cells.forEach(cell => {
+                cell.addEventListener('mouseenter', function() {
+                    this.style.transform = 'scale(1.1)';
+                });
+                cell.addEventListener('mouseleave', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+            
+            // Initialize auto-save
+            autoSave();
+            
+            // Add focus effects to textareas
+            const textareas = document.querySelectorAll('.lkpd-answer');
+            textareas.forEach(textarea => {
+                textarea.addEventListener('focus', function() {
+                    this.style.transform = 'scale(1.02)';
+                });
+                textarea.addEventListener('blur', function() {
+                    this.style.transform = 'scale(1)';
+                });
+            });
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'990ebcb687e3fe8a',t:'MTc2MDg2MDc3OC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

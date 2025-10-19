@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pre-Test Array C++</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .header {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            text-align: center;
+        }
+
+        h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+        }
+
+        .info-box {
+            background: #e3f2fd;
+            padding: 15px;
+            border-radius: 8px;
+            margin-top: 15px;
+            border-left: 4px solid #2196f3;
+        }
+
+        .form-section {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            color: #2c3e50;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-header {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .question-text {
+            color: #2c3e50;
+            font-size: 1.1em;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        .code-block {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-family: 'Courier New', monospace;
+            overflow-x: auto;
+            border-left: 4px solid #667eea;
+        }
+
+        .options {
+            margin-top: 15px;
+        }
+
+        .option {
+            background: #f8f9fa;
+            padding: 12px 15px;
+            margin: 10px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+            display: flex;
+            align-items: center;
+        }
+
+        .option:hover {
+            background: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .option input[type="radio"] {
+            margin-right: 12px;
+            width: 20px;
+            height: 20px;
+            cursor: pointer;
+        }
+
+        .option.selected {
+            background: #e3f2fd;
+            border-color: #2196f3;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #00b894, #00a085);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 184, 148, 0.4);
+        }
+
+        .submit-btn:disabled {
+            background: #95a5a6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .progress-bar {
+            background: #ecf0f1;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+            margin-bottom: 10px;
+        }
+
+        .progress-fill {
+            background: linear-gradient(90deg, #00b894, #00d2a0);
+            height: 100%;
+            transition: width 0.3s ease;
+        }
+
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .result-content {
+            background: white;
+            max-width: 500px;
+            border-radius: 15px;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .score-display {
+            font-size: 4em;
+            font-weight: bold;
+            color: #00b894;
+            margin: 20px 0;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .timer-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 20px 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(231, 76, 60, 0.4);
+            z-index: 999;
+            text-align: center;
+            min-width: 150px;
+        }
+
+        .timer-label {
+            font-size: 0.9em;
+            margin-bottom: 5px;
+            opacity: 0.9;
+        }
+
+        .timer-display {
+            font-size: 2em;
+            font-weight: bold;
+            font-family: 'Courier New', monospace;
+        }
+
+        .timer-warning {
+            background: linear-gradient(135deg, #f39c12, #e67e22);
+            animation: pulse 1s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        @media (max-width: 768px) {
+            .timer-container {
+                top: 10px;
+                right: 10px;
+                padding: 15px 20px;
+            }
+            .timer-display {
+                font-size: 1.5em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Timer Display -->
+    <div class="timer-container" id="timerContainer">
+        <div class="timer-label">⏰ Waktu Tersisa</div>
+        <div class="timer-display" id="timerDisplay">03:00</div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>📝 Pre-Test Pemrograman C++</h1>
+            <p style="color: #7f8c8d; margin-top: 10px;">Materi: Array dan Array Dua Dimensi</p>
+            <div style="margin-top: 15px;">
+                <button onclick="window.location.href='index.html'"
+                    style="background: linear-gradient(135deg, #95a5a6, #7f8c8d); color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: 600;">
+                    ← Kembali ke Pembelajaran
+                </button>
+            </div>
+            <div class="info-box">
+                <strong>Petunjuk:</strong> Jawab 5 soal pilihan ganda berikut dengan cermat dalam waktu 3 menit. Hasil akan digunakan untuk pembentukan kelompok belajar.
+            </div>
+        </div>
+
+        <!-- Form Data Siswa -->
+        <div class="form-section">
+            <h2 style="color: #2c3e50; margin-bottom: 20px;">Data Siswa</h2>
+            <div id="errorMessage" class="error-message"></div>
+            <div class="form-group">
+                <label for="studentName">Nama Lengkap</label>
+                <input type="text" id="studentName" placeholder="Masukkan nama lengkap" required>
+            </div>
+            <div class="form-group">
+                <label for="studentClass">Kelas</label>
+                <input type="text" id="studentClass" placeholder="Contoh: XII 1" required>
+            </div>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+            </div>
+            <p style="color: #7f8c8d; font-size: 0.9em; text-align: right;">
+                Progress: <span id="progressText">0/5</span> soal terjawab
+            </p>
+        </div>
+
+        <!-- Soal 1 -->
+        <div class="question-card">
+            <div class="question-header">Soal 1 dari 5</div>
+            <div class="question-text">
+                Perhatikan deklarasi array berikut:
+                <div class="code-block">int nilai[5] = {10, 20, 30, 40, 50};</div>
+                Berapa nilai yang akan ditampilkan dari perintah <code>cout << nilai[2];</code>?
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q1" value="A">
+                    <span>A. 10</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="B">
+                    <span>B. 20</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="C">
+                    <span>C. 30</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q1" value="D">
+                    <span>D. 40</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Soal 2 -->
+        <div class="question-card">
+            <div class="question-header">Soal 2 dari 5</div>
+            <div class="question-text">
+                Manakah cara yang BENAR untuk mendeklarasikan array dua dimensi dengan 3 baris dan 4 kolom?
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q2" value="A">
+                    <span>A. int matrix[4][3];</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="B">
+                    <span>B. int matrix[3][4];</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="C">
+                    <span>C. int matrix[3,4];</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q2" value="D">
+                    <span>D. int matrix(3)(4);</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Soal 3 -->
+        <div class="question-card">
+            <div class="question-header">Soal 3 dari 5</div>
+            <div class="question-text">
+                Array itu paling gampang dibayangkan seperti apa?
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q3" value="A">
+                    <span>A. Satu kotak untuk menyimpan satu mainan.</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="B">
+                    <span>B. Sebuah rak buku dengan banyak kotak bernomor untuk menyimpan mainan.</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="C">
+                    <span>C. Sebuah perintah untuk menyalakan komputer.</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q3" value="D">
+                    <span>D. Sebuah mainan.</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Soal 4 -->
+        <div class="question-card">
+            <div class="question-header">Soal 4 dari 5</div>
+            <div class="question-text">
+                Diberikan array dua dimensi:
+                <div class="code-block">int matrix[2][3] = {{1, 2, 3}, {4, 5, 6}};</div>
+                Apa yang akan ditampilkan dari <code>cout << matrix[1][2];</code>?
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q4" value="A">
+                    <span>A. 2</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="B">
+                    <span>B. 3</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="C">
+                    <span>C. 5</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q4" value="D">
+                    <span>D. 6</span>
+                </label>
+            </div>
+        </div>
+
+        <!-- Soal 5 -->
+        <div class="question-card">
+            <div class="question-header">Soal 5 dari 5</div>
+            <div class="question-text">
+                Lihat daftar buah ini:
+                <div class="code-block">buah = ["Apel", "Jeruk", "Mangga"]</div>
+                Ada berapa banyak buah di dalam daftar (array) tersebut?
+            </div>
+            <div class="options">
+                <label class="option">
+                    <input type="radio" name="q5" value="A">
+                    <span>A. 2</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="B">
+                    <span>B. 3</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="C">
+                    <span>C. 4</span>
+                </label>
+                <label class="option">
+                    <input type="radio" name="q5" value="D">
+                    <span>D. 0</span>
+                </label>
+            </div>
+        </div>
+
+        <div class="form-section">
+            <button class="submit-btn" id="submitBtn" onclick="submitTest()">
+                📤 Submit Pre-Test
+            </button>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="resultModal" class="result-modal">
+        <div class="result-content">
+            <h2 style="color: #2c3e50;">✅ Pre-Test Selesai!</h2>
+            <div class="score-display" id="scoreDisplay">0</div>
+            <p style="color: #7f8c8d; font-size: 1.1em;">Nilai Anda</p>
+            <p style="margin-top: 20px; color: #2c3e50;">
+                Data telah tersimpan di database.<br>
+                Terima kasih telah mengerjakan pre-test!
+            </p>
+            <div style="margin-top: 20px;">
+                <button class="submit-btn" onclick="window.location.href='index.html'"
+                    style="background: linear-gradient(135deg, #3498db, #2980b9);">
+                    ← Kembali ke Pembelajaran
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Supabase Configuration
+        const SUPABASE_URL = 'https://fnapxksinrldepipydad.supabase.co';
+        const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZuYXB4a3NpbnJsZGVwaXB5ZGFkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NjA4MzAyNzcsImV4cCI6MjA3NjQwNjI3N30.qDys3PE9m2uL0WY1p8vx3E5PooRYOmd1zojeGZRgvJs';
+
+        const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+        // Timer variables
+        let timeLeft = 180; // 3 menit = 180 detik
+        let timerInterval = null;
+        let timerStarted = false;
+
+        // Start timer when user starts filling the form
+        function startTimer() {
+            if (timerStarted) return;
+            timerStarted = true;
+
+            timerInterval = setInterval(() => {
+                timeLeft--;
+
+                // Update display
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                const display = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                document.getElementById('timerDisplay').textContent = display;
+
+                // Warning when less than 1 minute
+                if (timeLeft <= 60 && timeLeft > 0) {
+                    document.getElementById('timerContainer').classList.add('timer-warning');
+                }
+
+                // Time's up!
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmitTest();
+                }
+            }, 1000);
+        }
+
+        // Auto submit when time runs out
+        async function autoSubmitTest() {
+            const errorMsg = document.getElementById('errorMessage');
+            errorMsg.textContent = '⏰ Waktu habis! Pre-test akan otomatis di-submit...';
+            errorMsg.style.display = 'block';
+            errorMsg.style.background = '#fff3cd';
+            errorMsg.style.color = '#856404';
+
+            // Disable all inputs
+            document.querySelectorAll('input').forEach(input => input.disabled = true);
+
+            // Wait 2 seconds then submit
+            setTimeout(() => {
+                submitTest(true); // true = auto submit
+            }, 2000);
+        }
+
+        // Kunci jawaban
+        const correctAnswers = {
+            q1: 'C', // nilai[2] = 30
+            q2: 'B', // int matrix[3][4]
+            q3: 'B', // Array = rak buku dengan banyak kotak bernomor
+            q4: 'D', // matrix[1][2] = 6
+            q5: 'B'  // 3 buah (Apel, Jeruk, Mangga)
+        };
+
+        // Update progress bar
+        function updateProgress() {
+            let answered = 0;
+            for (let i = 1; i <= 5; i++) {
+                if (document.querySelector(`input[name="q${i}"]:checked`)) {
+                    answered++;
+                }
+            }
+            const percentage = (answered / 5) * 100;
+            document.getElementById('progressBar').style.width = percentage + '%';
+            document.getElementById('progressText').textContent = answered + '/5';
+        }
+
+        // Add event listeners to all radio buttons
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                updateProgress();
+                // Highlight selected option
+                const options = this.closest('.options').querySelectorAll('.option');
+                options.forEach(opt => opt.classList.remove('selected'));
+                this.closest('.option').classList.add('selected');
+            });
+        });
+
+        // Check on name/class blur if student already submitted
+        async function checkExistingSubmission() {
+            const studentName = document.getElementById('studentName').value.trim();
+            const studentClass = document.getElementById('studentClass').value.trim();
+            const errorMsg = document.getElementById('errorMessage');
+
+            if (!studentName || !studentClass) return;
+
+            try {
+                const { data: existingData, error: checkError } = await supabase
+                    .from('pretest_results')
+                    .select('id, score, submitted_at')
+                    .eq('student_name', studentName)
+                    .eq('student_class', studentClass);
+
+                if (checkError) throw checkError;
+
+                if (existingData && existingData.length > 0) {
+                    const submittedDate = new Date(existingData[0].submitted_at).toLocaleString('id-ID');
+                    errorMsg.textContent = `⚠️ ${studentName} dari kelas ${studentClass} sudah pernah mengerjakan pre-test pada ${submittedDate} dengan nilai ${existingData[0].score}. Pre-test hanya dapat dikerjakan satu kali!`;
+                    errorMsg.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                    // Disable all form elements
+                    document.getElementById('submitBtn').disabled = true;
+                    document.getElementById('studentName').disabled = true;
+                    document.getElementById('studentClass').disabled = true;
+                    document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                        radio.disabled = true;
+                    });
+                } else {
+                    errorMsg.style.display = 'none';
+                }
+            } catch (error) {
+                console.error('Error checking existing submission:', error);
+            }
+        }
+
+        // Add blur event listeners to name and class inputs
+        document.getElementById('studentName').addEventListener('blur', checkExistingSubmission);
+        document.getElementById('studentClass').addEventListener('blur', checkExistingSubmission);
+
+        // Start timer when user starts interacting with the form
+        document.getElementById('studentName').addEventListener('input', startTimer, { once: true });
+        document.getElementById('studentClass').addEventListener('input', startTimer, { once: true });
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', startTimer, { once: true });
+        });
+
+        // Submit test
+        async function submitTest(autoSubmit = false) {
+            const studentName = document.getElementById('studentName').value.trim();
+            const studentClass = document.getElementById('studentClass').value.trim();
+            const errorMsg = document.getElementById('errorMessage');
+
+            // Stop timer
+            if (timerInterval) {
+                clearInterval(timerInterval);
+            }
+
+            // Validasi (skip jika auto submit)
+            if (!autoSubmit) {
+                if (!studentName || !studentClass) {
+                    errorMsg.textContent = '⚠️ Mohon lengkapi nama dan kelas terlebih dahulu!';
+                    errorMsg.style.display = 'block';
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    return;
+                }
+
+                // Cek apakah siswa sudah pernah mengerjakan pre-test
+                try {
+                    const { data: existingData, error: checkError } = await supabase
+                        .from('pretest_results')
+                        .select('id, score, submitted_at')
+                        .eq('student_name', studentName)
+                        .eq('student_class', studentClass);
+
+                    if (checkError) throw checkError;
+
+                    if (existingData && existingData.length > 0) {
+                        const submittedDate = new Date(existingData[0].submitted_at).toLocaleString('id-ID');
+                        errorMsg.textContent = `⚠️ Anda sudah pernah mengerjakan pre-test pada ${submittedDate} dengan nilai ${existingData[0].score}. Pre-test hanya dapat dikerjakan satu kali!`;
+                        errorMsg.style.display = 'block';
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+                        // Disable form
+                        document.getElementById('submitBtn').disabled = true;
+                        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+                            radio.disabled = true;
+                        });
+                        return;
+                    }
+                } catch (error) {
+                    console.error('Error checking existing submission:', error);
+                }
+
+                // Cek apakah semua soal sudah dijawab
+                for (let i = 1; i <= 5; i++) {
+                    if (!document.querySelector(`input[name="q${i}"]:checked`)) {
+                        errorMsg.textContent = `⚠️ Mohon jawab semua soal! Soal ${i} belum dijawab.`;
+                        errorMsg.style.display = 'block';
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                        return;
+                    }
+                }
+            }
+
+            errorMsg.style.display = 'none';
+
+            // Hitung skor
+            let score = 0;
+            const answers = {};
+            for (let i = 1; i <= 5; i++) {
+                const answer = document.querySelector(`input[name="q${i}"]:checked`).value;
+                answers[`q${i}`] = answer;
+                if (answer === correctAnswers[`q${i}`]) {
+                    score += 20; // Setiap soal bernilai 20
+                }
+            }
+
+            // Disable submit button
+            const submitBtn = document.getElementById('submitBtn');
+            submitBtn.disabled = true;
+            submitBtn.textContent = '⏳ Menyimpan...';
+
+            try {
+                // Simpan ke Supabase
+                const { data, error } = await supabase
+                    .from('pretest_results')
+                    .insert([
+                        {
+                            student_name: studentName,
+                            student_class: studentClass,
+                            answers: answers,
+                            score: score,
+                            submitted_at: new Date().toISOString()
+                        }
+                    ]);
+
+                if (error) throw error;
+
+                // Tampilkan hasil
+                document.getElementById('scoreDisplay').textContent = score;
+                document.getElementById('resultModal').style.display = 'flex';
+
+            } catch (error) {
+                console.error('Error saving to database:', error);
+                errorMsg.textContent = '❌ Gagal menyimpan data: ' + error.message;
+                errorMsg.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = '📤 Submit Pre-Test';
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+    </script>
+</body>
+</html>
